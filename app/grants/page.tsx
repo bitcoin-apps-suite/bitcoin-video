@@ -8,6 +8,7 @@ import DockManager from '@/components/DockManager'
 import CleanTaskbar from '@/components/CleanTaskbar'
 import ProofOfConceptBar from '@/components/ProofOfConceptBar'
 import './grants.css'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function GrantsPage() {
   const [activeTab, setActiveTab] = useState('available')
@@ -115,6 +116,7 @@ export default function GrantsPage() {
         
         <ResponsiveLayout>
           <div className="grants-container">
+          <Amendments items={[AMENDMENT_TEXT.noOffer]} />
         {/* Hero Section */}
         <section className="grants-hero">
           <h1><span style={{color: '#ffffff'}}>Developer</span> <span style={{color: '#f97316'}}>Grants</span> <span style={{color: '#ffffff'}}>Program</span></h1>
@@ -130,7 +132,7 @@ export default function GrantsPage() {
           <div className="benefits-content">
             <p className="intro">
               Our developer grant program offers substantial rewards for building core platform features. 
-              Contributors receive significant $BVIDEO token allocations plus potential platform equity.
+              Contributors receive significant $BVIDEO token allocations<del> plus potential platform equity</del> <AmendmentMark n={1} />.
             </p>
             <div className="benefits-points">
               <div className="point">
@@ -138,8 +140,8 @@ export default function GrantsPage() {
                 <p>Substantial $BVIDEO tokens per completed grant</p>
               </div>
               <div className="point">
-                <h3>Platform Equity</h3>
-                <p>1.5% - 5% ownership participation for major contributors</p>
+                <h3><del>Platform Equity</del> <AmendmentMark n={1} /></h3>
+                <p><del>1.5% - 5% ownership participation for major contributors</del></p>
               </div>
               <div className="point">
                 <h3>Technical Support</h3>
@@ -204,8 +206,8 @@ export default function GrantsPage() {
                     <span className="stat-value">{grant.reward}</span>
                   </div>
                   <div className="stat">
-                    <span className="stat-label">Equity</span>
-                    <span className="stat-value">{grant.equity}</span>
+                    <span className="stat-label"><del>Equity</del> <AmendmentMark n={1} /></span>
+                    <span className="stat-value"><del>{grant.equity}</del></span>
                   </div>
                   <div className="stat">
                     <span className="stat-label">Timeline</span>

@@ -8,6 +8,7 @@ import DockManager from '@/components/DockManager'
 import CleanTaskbar from '@/components/CleanTaskbar'
 import ProofOfConceptBar from '@/components/ProofOfConceptBar'
 import './features.css'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function FeaturesPage() {
   return (
@@ -20,6 +21,7 @@ export default function FeaturesPage() {
         
         <ResponsiveLayout>
           <div className="features-container">
+            <Amendments items={[AMENDMENT_TEXT.noOffer]} />
             {/* Hero Section */}
             <section className="features-hero">
               <h1><span style={{color: '#ffffff'}}>Platform</span> <span style={{color: '#f97316'}}>Features</span> <span style={{color: '#ffffff'}}>& Capabilities</span></h1>
@@ -112,7 +114,7 @@ export default function FeaturesPage() {
                       <li>Fractional ownership sales</li>
                       <li>Royalty distribution</li>
                       <li>Limited edition releases</li>
-                      <li>Fan investment opportunities</li>
+                      <li><del>Fan investment opportunities</del> <AmendmentMark n={1} /></li>
                     </ul>
                   </div>
                 </div>
